@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "多平台图片下载器",
+    "version": "5.0",
+    "description": "支持Temu、Pinterest、Shein的图片自动下载",
+    "permissions": [
+        "activeTab",
+        "downloads",
+        "tabs",
+        "storage",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://www.temu.com/*",
+        "https://www.pinterest.com/*",
+        "https://us.shein.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://www.temu.com/*"],
+            "js": ["content-temu.js"],
+            "css": ["styles.css"]
+        },
+        {
+            "matches": ["https://www.pinterest.com/*"],
+            "js": ["content-pinterest.js"],
+            "css": ["styles.css"]
+        },
+        {
+            "matches": ["https://us.shein.com/*"],
+            "js": ["content-shein.js"],
+            "css": ["styles.css"]
+        }
+    ],
+    "action": {
+    "default_icon": "icon.png"
+  }
+}
